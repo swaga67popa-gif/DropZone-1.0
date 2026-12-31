@@ -5,34 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>DropZone</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:linear-gradient(180deg,#050d1c,#0a1d3d 50%,#0f2d5c);color:#eef5ff;overflow:hidden;height:100vh}
-body.light{background:linear-gradient(180deg,#dbe9ff,#f4f8ff);color:#0b1b33}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #app{position:relative;z-index:2;display:flex;flex-direction:column;height:100vh;max-width:520px;margin:0 auto;background:rgba(6,17,36,.55);backdrop-filter:blur(6px);overflow:hidden;border-left:1px solid #1d3c6b;border-right:1px solid #1d3c6b}
-body.light #app{background:rgba(255,255,255,.65);border-color:#a9c4ec}
 .top{display:flex;align-items:center;gap:6px;padding:10px;background:rgba(9,23,47,.9);border-bottom:1px solid #203f70}
-body.light .top{background:rgba(230,240,255,.95);border-color:#a9c4ec;color:#0b1b33}
 .brand{font-weight:900;font-size:16px;margin-right:auto}
 .pill{background:#102448;border:1px solid #28518f;border-radius:10px;padding:5px 8px;font-size:12px;font-weight:700;cursor:pointer}
-body.light .pill{background:#e4efff;border-color:#7aa7e6;color:#0b1b33}
 .main{flex:1;overflow-y:auto;padding:10px 10px 24px}
-.scr{display:none}
-.scr.on{display:block}
+.scr{display:none}.scr.on{display:block}
 h2{font-size:16px;margin-bottom:8px}
 .panel{background:rgba(11,26,52,.85);border:1px solid #244a82;border-radius:14px;padding:11px;margin-bottom:10px}
-body.light .panel{background:rgba(255,255,255,.85);border-color:#a9c4ec;color:#0b1b33}
 .row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(80,130,200,.35);font-size:13px}
 .row:last-child{border:0}
 .inp{width:100%;padding:9px 11px;border-radius:10px;background:#08162e;border:1px solid #2a528f;color:#fff;font-size:13px;margin-bottom:7px}
-body.light .inp{background:#fff;color:#0b1b33;border-color:#7aa7e6}
 .btn{padding:9px 12px;border-radius:10px;background:#2563eb;border:0;color:#fff;font-weight:700;font-size:13px;cursor:pointer;width:100%;margin-top:4px}
 .btn.gray{background:#12284e;border:1px solid #2a528f;color:#dce9ff}
 .btn.green{background:#1e8e4f}
 .btn.red{background:#b91c1c}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .case-card{background:linear-gradient(145deg,rgba(23,48,88,.92),rgba(9,21,42,.96));border:1px solid #2b5694;border-radius:14px;padding:10px;cursor:pointer}
-body.light .case-card{background:linear-gradient(145deg,#f0f6ff,#dbe9ff);border-color:#7aa7e6;color:#0b1b33}
 .case-card h3{font-size:13px;margin-bottom:4px}
 .case-card .price{font-size:12px;color:#7ee38a;font-weight:700}
 .nav{display:flex;gap:4px;padding:6px;background:rgba(8,20,42,.92);border-top:1px solid #203f70;overflow-x:auto}
@@ -45,240 +37,151 @@ body.light .case-card{background:linear-gradient(145deg,#f0f6ff,#dbe9ff);border-
 .needle{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#ffcb3d;z-index:4}
 .rstrip{display:flex;gap:8px;position:absolute;top:10px;left:0}
 .ritem{width:92px;height:88px;flex:0 0 92px;border-radius:10px;border:1px solid #2c5696;background:#0d203f;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;font-size:10px;text-align:center}
-.r-common{border-color:#4b6b99}
-.r-uncommon{border-color:#3b82f6}
-.r-rare{border-color:#a855f7}
-.r-epic{border-color:#ec4899}
-.r-legend{border-color:#f59e0b}
-.r-mythic{border-color:#ef4444;background:linear-gradient(145deg,#2a0d16,#120712)}
+.r-common{border-color:#4b6b99}.r-uncommon{border-color:#3b82f6}.r-rare{border-color:#a855f7}.r-epic{border-color:#ec4899}.r-legend{border-color:#f59e0b}.r-mythic{border-color:#ef4444;background:linear-gradient(145deg,#2a0d16,#120712)}
 .inv-item{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#0d203f;border:1px solid #274d87;border-radius:10px;padding:7px 9px;margin-bottom:6px;font-size:12px}
 .toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#1e3a6e;border:1px solid #60a5fa;color:#fff;padding:8px 14px;border-radius:12px;font-size:12px;z-index:99;display:none}
-.profile-item,.fr-item,.ad-item{background:#0d203f;border:1px solid #274d87;border-radius:10px;padding:7px 9px;margin-bottom:6px;font-size:12px}
-.fr-item.sel{border-color:#3b82f6;background:#14305a}
-.badge-on{background:#0f3a24;border:1px solid #1f8f5b;color:#7ee38a;padding:2px 6px;border-radius:6px;font-size:10px}
-.badge-off{background:#3b2a0a;border:1px solid #a16207;color:#fcd34d;padding:2px 6px;border-radius:6px;font-size:10px}
-.chat-box{display:flex;flex-direction:column;gap:6px;min-height:140px;max-height:260px;overflow-y:auto;padding:8px;background:rgba(7,19,39,.85);border:1px solid #244a82;border-radius:12px;margin-bottom:8px}
+.chat-box{display:flex;flex-direction:column;gap:6px;min-height:120px;max-height:240px;overflow-y:auto;padding:8px;background:rgba(7,19,39,.85);border:1px solid #244a82;border-radius:12px;margin-bottom:8px}
 .chat-msg{max-width:88%;padding:7px 10px;border-radius:12px;font-size:12px}
 .chat-msg.me{align-self:flex-end;background:#2563eb;color:#fff}
 .chat-msg.fr{align-self:flex-start;background:#132a4f;border:1px solid #2b5694}
-.announce{background:linear-gradient(90deg,rgba(37,99,235,.25),rgba(15,45,92,.9));border:1px solid #3b82f6;border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:12px}
+.announce{background:rgba(37,99,235,.25);border:1px solid #3b82f6;border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:12px}
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
 <div class="toast" id="toast"></div>
-
 <div id="app">
-  <div class="top">
-    <div class="brand">DropZone</div>
-    <div class="pill" id="modeBtn" onclick="toggleMode()">🌐 Онлайн</div>
-    <div class="pill" id="mDisp">0 ₽</div>
-    <div class="pill" id="gDisp">0 💎</div>
-    <div class="pill" onclick="toggleTheme()">🌓</div>
-  </div>
-
-  <div class="main">
-    <section id="s-cases" class="scr on">
-      <div class="ticker" id="ticker">Лента дропов...</div>
-      <div id="announceBox"></div>
-      <h2>Кейсы DropZone</h2>
-      <div class="grid" id="casesGrid"></div>
-    </section>
-
-    <section id="s-quests" class="scr">
-      <h2>📋 Ежедневные задания</h2>
-      <div class="panel" id="questsList"></div>
-      <h2>🎁 Ежедневный бонус</h2>
-      <div class="panel">
-        <div class="row"><span>Серия дней</span><b id="streakCnt">0</b></div>
-        <button class="btn green" onclick="claimDaily()">Забрать бонус</button>
-      </div>
-      <h2>🏆 Достижения</h2>
-      <div class="panel" id="achList"></div>
-    </section>
-
-    <section id="s-aim" class="scr">
-      <h2>🎯 Аим-Тир</h2>
-      <div class="aim-hud" style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:8px">
-        <div>Время: <b id="aimTime">30</b></div>
-        <div>Счёт: <b id="aimScore">0</b></div>
-        <div>Рекорд: <b id="aimBest">0</b></div>
-      </div>
-      <div class="panel">
-        <div id="aimWeapons" style="display:flex;gap:6px;overflow-x:auto;margin-bottom:6px"></div>
-        <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid #2b5694;background:#071327">
-          <canvas id="aimCanvas" width="460" height="340" style="display:block;width:100%"></canvas>
-          <div id="aimOverlay" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(4,12,26,.78);text-align:center;padding:14px">
-            <div style="font-size:24px">🎯</div>
-            <div style="font-weight:800">Тапай по мишеням!</div>
-            <button class="btn green" onclick="startAimGame()">▶ Начать (30 сек)</button>
-            <button class="btn red" style="margin-top:6px" onclick="startBossGame()">👹 Битва с боссом (1 раз в день)</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="s-upg" class="scr">
-      <h2>⬆️ Апгрейд скинов</h2>
-      <div class="panel">
-        <div style="font-size:12px;color:#9bb6df;margin-bottom:6px">3 одинаковых по редкости скина → 1 скин следующей редкости. Или платный апгрейд выбранного скина.</div>
-        <button class="btn" onclick="upgradeThree()">3 одинаковых → 1 выше</button>
-        <button class="btn gray" onclick="paidUpgradeSelected()">Платный апгрейд выбранного (25 000 ₽)</button>
-      </div>
-      <h2>🛒 Магазин скинов</h2>
-      <div class="panel" id="shopList"></div>
-    </section>
-
-    <section id="s-drop" class="scr">
-      <h2>♻️ Trash Drop</h2>
-      <div class="panel">
-        <div id="trashFall" style="position:relative;height:110px;background:rgba(5,14,30,.8);border:1px solid #204073;border-radius:12px;overflow:hidden;margin-bottom:10px"></div>
-        <button class="btn green" onclick="recycleSelected()">♻️ Переработать скин</button>
-      </div>
-    </section>
-
-    <section id="s-inv" class="scr">
-      <h2>🎒 Склад</h2>
-      <div class="panel">
-        <div class="row"><span>Предметов</span><b id="invCnt">0</b></div>
-        <div class="row"><span>Стоимость</span><b id="invVal">0 ₽</b></div>
-        <button class="btn green" onclick="sellAllInv()">Продать всё</button>
-      </div>
-      <div id="invList"></div>
-    </section>
-
-    <section id="s-rate" class="scr">
-      <h2>🏆 Рейтинг</h2>
-      <div class="panel" id="rateList"></div>
-      <button class="btn" onclick="submitScore()">Обновить рейтинг</button>
-    </section>
-
-    <section id="s-friends" class="scr">
-      <h2>👥 Друзья, чат, торговля</h2>
-      <div class="panel">
-        <div class="row"><span>Твой ID</span><b id="myIdShow">—</b></div>
-        <input id="friendIdInp" class="inp" placeholder="ID друга (p_...)">
-        <button class="btn" onclick="addFriend()">➕ Добавить</button>
-        <div id="friendsList" style="margin-top:8px"></div>
-      </div>
-      <div class="panel" id="chatPanel" style="display:none">
-        <b id="chatWith">Чат</b>
-        <div class="chat-box" id="friendChat"></div>
-        <input id="friendMsgInp" class="inp" placeholder="Сообщение...">
-        <button class="btn green" onclick="sendFriendMsg()">Отправить</button>
-        <button class="btn gray" onclick="sendGift()">🎁 Подарить 10 000 ₽ другу</button>
-        <button class="btn gray" onclick="tradeWithFriend()">🔄 Обменяться скинами</button>
-      </div>
-      <h2>🌍 Общий онлайн-чат</h2>
-      <div class="panel">
-        <div class="chat-box" id="globalChat"></div>
-        <input id="globalMsgInp" class="inp" placeholder="Написать в общий чат...">
-        <button class="btn" onclick="sendGlobalMsg()">Отправить</button>
-      </div>
-      <h2>🛡️ Кланы</h2>
-      <div class="panel">
-        <input id="clanNameInp" class="inp" placeholder="Название клана">
-        <button class="btn" onclick="createClan()">Создать клан</button>
-        <div id="clanInfo" style="margin-top:6px;font-size:12px"></div>
-      </div>
-    </section>
-
-    <section id="s-promo" class="scr">
-      <h2>🎟️ Промокоды</h2>
-      <div class="panel">
-        <input id="promoInp" class="inp" placeholder="DROPZONE">
-        <button class="btn" onclick="applyPromo()">Активировать</button>
-        <div id="promoRes" style="font-size:12px;color:#7ee38a"></div>
-      </div>
-      <div class="panel" id="promoList"></div>
-    </section>
-
-    <section id="s-support" class="scr">
-      <h2>🛟 AI-Поддержка</h2>
-      <div class="panel">
-        <div class="chat-box" id="supportChat"></div>
-        <input id="supportInp" class="inp" placeholder="Вопрос...">
-        <button class="btn" onclick="sendSupport()">Отправить</button>
-      </div>
-    </section>
-
-    <section id="s-prof" class="scr">
-      <h2>👤 Профиль</h2>
-      <div class="panel">
-        <div class="row"><span>Имя</span><b id="pName">Игрок</b></div>
-        <div class="row"><span>ID</span><b id="pId">—</b></div>
-        <div class="row"><span>Ранг</span><b id="pRank">Новичок</b></div>
-        <div class="row"><span>Уровень</span><b id="pLvl">1</b></div>
-        <div class="row"><span>Аватар</span><b id="pAvatar">👤</b></div>
-        <div class="row"><span>Баланс</span><b id="pMoney">0 ₽</b></div>
-        <div class="row"><span>Гемы</span><b id="pGems">0 💎</b></div>
-        <div class="row"><span>Открыто кейсов</span><b id="pOpened">0</b></div>
-        <div class="row"><span>Версия</span><b>2.0</b></div>
-      </div>
-      <input id="avatarInp" class="inp" placeholder="Выбери эмодзи-аватар (например 🐯)">
-      <button class="btn gray" onclick="setAvatar()">Сменить аватар</button>
-      <button class="btn green" onclick="save()">💾 Сохранить профиль</button>
-      <button class="btn gray" onclick="backupProfile()">⬇️ Скачать резервную копию</button>
-      <button class="btn gray" onclick="restoreProfilePrompt()">⬆️ Восстановить из копии</button>
-      <button class="btn" onclick="adminLogin()">🔐 Админ-панель (код GHOST)</button>
-      <div id="adminPanel" style="display:none;margin-top:10px">
-        <div class="panel">
-          <b>Админ: кейсы</b>
-          <input id="adCaseName" class="inp" placeholder="Название кейса">
-          <input id="adCasePrice" class="inp" type="number" placeholder="Цена">
-          <button class="btn" onclick="adminAddCase()">Добавить кейс</button>
-          <div id="adCaseList" style="font-size:12px"></div>
-        </div>
-        <div class="panel">
-          <b>Промокод</b>
-          <input id="adCode" class="inp" placeholder="Код">
-          <input id="adMoney" class="inp" type="number" placeholder="₽">
-          <input id="adLimit" class="inp" type="number" placeholder="Лимит">
-          <button class="btn red" onclick="adminCreatePromo()">Создать</button>
-        </div>
-        <div class="panel">
-          <b>Объявление</b>
-          <input id="adAnnounceTitle" class="inp" placeholder="Заголовок">
-          <input id="adAnnounceText" class="inp" placeholder="Текст">
-          <button class="btn" onclick="adminAddAnnounce()">Добавить объявление</button>
-          <div id="adminAnnounceList" style="font-size:12px"></div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="nav">
-    <button class="nbtn on" data-tab="s-cases" onclick="go('s-cases',this)">🎁 Кейсы</button>
-    <button class="nbtn" data-tab="s-quests" onclick="go('s-quests',this)">📋 Задания</button>
-    <button class="nbtn" data-tab="s-aim" onclick="go('s-aim',this)">🎯 Аим</button>
-    <button class="nbtn" data-tab="s-upg" onclick="go('s-upg',this)">⬆️ Апгрейд</button>
-    <button class="nbtn" data-tab="s-drop" onclick="go('s-drop',this)">♻️ Trash</button>
-    <button class="nbtn" data-tab="s-inv" onclick="go('s-inv',this)">🎒 Склад</button>
-    <button class="nbtn" data-tab="s-rate" onclick="go('s-rate',this)">🏆 Рейт</button>
-    <button class="nbtn" data-tab="s-friends" onclick="go('s-friends',this)">👥 Друзья</button>
-    <button class="nbtn" data-tab="s-promo" onclick="go('s-promo',this)">🎟️ Промо</button>
-    <button class="nbtn" data-tab="s-support" onclick="go('s-support',this)">🛟 AI</button>
-    <button class="nbtn" data-tab="s-prof" onclick="go('s-prof',this)">👤 Профиль</button>
-  </div>
+<div class="top">
+<div class="brand">DropZone</div>
+<div class="pill" id="modeBtn" onclick="toggleMode()">🌐 Онлайн</div>
+<div class="pill" id="mDisp">0 ₽</div>
+<div class="pill" id="gDisp">0 💎</div>
 </div>
-
-<div class="modal" id="rModal">
-  <div class="rbox">
-    <h3 id="rTitle">Открытие кейса...</h3>
-    <div class="rstrip-wrap"><div class="needle"></div><div class="rstrip" id="rstrip"></div></div>
-    <div id="rResult" style="display:none">
-      <div id="rResName" style="font-weight:800"></div>
-      <div id="rResPrice" style="color:#7ee38a"></div>
-      <div style="display:flex;gap:8px;margin-top:6px">
-        <button class="btn green" onclick="keepDropped()">На склад</button>
-        <button class="btn" onclick="sellDropped()">Продать</button>
-      </div>
-    </div>
-  </div>
+<div class="main">
+<section id="s-cases" class="scr on">
+<div id="ticker" style="font-size:11px;color:#b8d2f8;margin-bottom:8px">Лента дропов...</div>
+<div id="announceBox"></div>
+<h2>Кейсы DropZone</h2>
+<div class="grid" id="casesGrid"></div>
+</section>
+<section id="s-quests" class="scr">
+<h2>📋 Задания</h2><div class="panel" id="questsList"></div>
+<h2>🎁 Бонус</h2><div class="panel"><div class="row"><span>Серия</span><b id="streakCnt">0</b></div><button class="btn green" onclick="claimDaily()">Забрать бонус</button></div>
+<h2>🏆 Достижения</h2><div class="panel" id="achList"></div>
+</section>
+<section id="s-aim" class="scr">
+<h2>🎯 Аим-Тир</h2>
+<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:8px"><div>Время: <b id="aimTime">30</b></div><div>Счёт: <b id="aimScore">0</b></div><div>Рекорд: <b id="aimBest">0</b></div></div>
+<div class="panel">
+<div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid #2b5694;background:#071327">
+<canvas id="aimCanvas" width="460" height="340" style="display:block;width:100%"></canvas>
+<div id="aimOverlay" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(4,12,26,.78);text-align:center;padding:14px">
+<div style="font-size:24px">🎯</div><div style="font-weight:800">Тапай по мишеням!</div>
+<button class="btn green" onclick="startAimGame()">▶ Начать (30 сек)</button>
+<button class="btn red" style="margin-top:6px" onclick="startBossGame()">👹 Босс (1 раз в день)</button>
+</div></div></div>
+</section>
+<section id="s-upg" class="scr">
+<h2>⬆️ Апгрейд и магазин</h2>
+<div class="panel">
+<button class="btn" onclick="upgradeThree()">3 одинаковых → 1 выше</button>
+<button class="btn gray" onclick="paidUpgradeSelected()">Платный апгрейд (25 000 ₽)</button>
 </div>
-
+<div class="panel" id="shopList"></div>
+</section>
+<section id="s-drop" class="scr">
+<h2>♻️ Trash Drop</h2>
+<div class="panel">
+<div id="trashFall" style="position:relative;height:110px;background:rgba(5,14,30,.8);border:1px solid #204073;border-radius:12px;overflow:hidden;margin-bottom:10px"></div>
+<button class="btn green" onclick="recycleSelected()">♻️ Переработать скин</button>
+</div>
+</section>
+<section id="s-inv" class="scr">
+<h2>🎒 Склад</h2>
+<div class="panel"><div class="row"><span>Предметов</span><b id="invCnt">0</b></div><div class="row"><span>Стоимость</span><b id="invVal">0 ₽</b></div><button class="btn green" onclick="sellAllInv()">Продать всё</button></div>
+<div id="invList"></div>
+</section>
+<section id="s-rate" class="scr">
+<h2>🏆 Рейтинг</h2><div class="panel" id="rateList"></div>
+<button class="btn" onclick="submitScore()">Обновить рейтинг</button>
+</section>
+<section id="s-friends" class="scr">
+<h2>👥 Друзья и чат</h2>
+<div class="panel">
+<div class="row"><span>Твой ID</span><b id="myIdShow">—</b></div>
+<input id="friendIdInp" class="inp" placeholder="ID друга (p_...)">
+<button class="btn" onclick="addFriend()">➕ Добавить</button>
+<div id="friendsList" style="margin-top:8px"></div>
+</div>
+<div class="panel" id="chatPanel" style="display:none">
+<b id="chatWith">Чат</b><div class="chat-box" id="friendChat"></div>
+<input id="friendMsgInp" class="inp" placeholder="Сообщение...">
+<button class="btn green" onclick="sendFriendMsg()">Отправить</button>
+<button class="btn gray" onclick="sendGift()">🎁 Подарить 10 000 ₽</button>
+</div>
+<h2>🌍 Общий чат</h2>
+<div class="panel"><div class="chat-box" id="globalChat"></div>
+<input id="globalMsgInp" class="inp" placeholder="Сообщение...">
+<button class="btn" onclick="sendGlobalMsg()">Отправить</button></div>
+<h2>🛡️ Кланы</h2>
+<div class="panel"><input id="clanNameInp" class="inp" placeholder="Название клана"><button class="btn" onclick="createClan()">Создать клан</button><div id="clanInfo" style="margin-top:6px;font-size:12px"></div></div>
+</section>
+<section id="s-promo" class="scr">
+<h2>🎟️ Промокоды</h2>
+<div class="panel"><input id="promoInp" class="inp" placeholder="DROPZONE"><button class="btn" onclick="applyPromo()">Активировать</button><div id="promoRes" style="font-size:12px;color:#7ee38a"></div></div>
+<div class="panel" id="promoList"></div>
+</section>
+<section id="s-support" class="scr">
+<h2>🛟 AI-Поддержка</h2>
+<div class="panel"><div class="chat-box" id="supportChat"></div>
+<input id="supportInp" class="inp" placeholder="Вопрос...">
+<button class="btn" onclick="sendSupport()">Отправить</button></div>
+</section>
+<section id="s-prof" class="scr">
+<h2>👤 Профиль</h2>
+<div class="panel">
+<div class="row"><span>Имя</span><b id="pName">Игрок</b></div>
+<div class="row"><span>ID</span><b id="pId">—</b></div>
+<div class="row"><span>Ранг</span><b id="pRank">Новичок</b></div>
+<div class="row"><span>Уровень</span><b id="pLvl">1</b></div>
+<div class="row"><span>Аватар</span><b id="pAvatar">👤</b></div>
+<div class="row"><span>Баланс</span><b id="pMoney">0 ₽</b></div>
+<div class="row"><span>Гемы</span><b id="pGems">0 💎</b></div>
+<div class="row"><span>Открыто кейсов</span><b id="pOpened">0</b></div>
+</div>
+<input id="avatarInp" class="inp" placeholder="Эмодзи-аватар (например 🐯)">
+<button class="btn gray" onclick="setAvatar()">Сменить аватар</button>
+<button class="btn green" onclick="save()">💾 Сохранить профиль</button>
+<button class="btn gray" onclick="backupProfile()">⬇️ Скачать копию</button>
+<button class="btn gray" onclick="restoreProfilePrompt()">⬆️ Восстановить</button>
+<button class="btn" onclick="adminLogin()">🔐 Админ-панель (GHOST)</button>
+<div id="adminPanel" style="display:none;margin-top:10px">
+<div class="panel"><b>Кейс</b><input id="adCaseName" class="inp" placeholder="Название"><input id="adCasePrice" class="inp" type="number" placeholder="Цена"><button class="btn" onclick="adminAddCase()">Добавить кейс</button><div id="adCaseList" style="font-size:12px"></div></div>
+<div class="panel"><b>Промокод</b><input id="adCode" class="inp" placeholder="Код"><input id="adMoney" class="inp" type="number" placeholder="₽"><input id="adLimit" class="inp" type="number" placeholder="Лимит"><button class="btn red" onclick="adminCreatePromo()">Создать</button></div>
+<div class="panel"><b>Объявление</b><input id="adAnnounceTitle" class="inp" placeholder="Заголовок"><input id="adAnnounceText" class="inp" placeholder="Текст"><button class="btn" onclick="adminAddAnnounce()">Добавить</button><div id="adminAnnounceList" style="font-size:12px"></div></div>
+</div>
+</section>
+</div>
+<div class="nav">
+<button class="nbtn on" data-tab="s-cases" onclick="go('s-cases',this)">🎁 Кейсы</button>
+<button class="nbtn" data-tab="s-quests" onclick="go('s-quests',this)">📋 Задания</button>
+<button class="nbtn" data-tab="s-aim" onclick="go('s-aim',this)">🎯 Аим</button>
+<button class="nbtn" data-tab="s-upg" onclick="go('s-upg',this)">⬆️ Апгрейд</button>
+<button class="nbtn" data-tab="s-drop" onclick="go('s-drop',this)">♻️ Trash</button>
+<button class="nbtn" data-tab="s-inv" onclick="go('s-inv',this)">🎒 Склад</button>
+<button class="nbtn" data-tab="s-rate" onclick="go('s-rate',this)">🏆 Рейт</button>
+<button class="nbtn" data-tab="s-friends" onclick="go('s-friends',this)">👥 Друзья</button>
+<button class="nbtn" data-tab="s-promo" onclick="go('s-promo',this)">🎟️ Промо</button>
+<button class="nbtn" data-tab="s-support" onclick="go('s-support',this)">🛟 AI</button>
+<button class="nbtn" data-tab="s-prof" onclick="go('s-prof',this)">👤 Профиль</button>
+</div>
+</div>
+<div class="modal" id="rModal"><div class="rbox"><h3 id="rTitle">Открытие...</h3>
+<div class="rstrip-wrap"><div class="needle"></div><div class="rstrip" id="rstrip"></div></div>
+<div id="rResult" style="display:none"><div id="rResName" style="font-weight:800"></div><div id="rResPrice" style="color:#7ee38a"></div>
+<div style="display:flex;gap:8px;margin-top:6px"><button class="btn green" onclick="keepDropped()">На склад</button><button class="btn" onclick="sellDropped()">Продать</button></div></div></div></div>
 <script>
-const K_ACC='dz_acc_v2',K_ACT='dz_act_v2',K_PROMO='dz_promo_v2',K_RATE='dz_rate_v2',K_ANN='dz_ann_v2',K_FR='dz_fr_v2',K_FC='dz_fc_v2',K_SUP='dz_sup_v2',K_CLAN='dz_clan_v2',K_THEME='dz_theme_v2';
+const K_ACC='dz_acc_v3',K_ACT='dz_act_v3',K_PROMO='dz_promo_v3',K_RATE='dz_rate_v3',K_ANN='dz_ann_v3',K_FR='dz_fr_v3',K_FC='dz_fc_v3',K_THEME='dz_theme_v3';
 const WEAPONS=[['АКР-47','🔫'],['M4A1','🔫'],['AWP','🎯'],['Deagle','🔫'],['USP','🔫'],['Glock','🔫'],['P90','🔫'],['MP40','🔫'],['Керамбит','🔪'],['Бабочка','🔪'],['M9 Штык','🔪'],['Кукри','🔪'],['Стилет','🔪'],['Перчатки','🧤']];
 const SKIN_NAMES={common:['Красная линия','Городской камуфляж','Стальной','Углерод','Пепел','Морозная пыль'],uncommon:['Неонуар','Сакура','Ядовитый','Синий титан','Киберсеть','Полярный'],rare:['Азимов','Кровавая паутина','Гипербист','Водная стихия','Орион','Ледяной иней'],epic:['Вулкан','Император','Пламя','Небесный дракон','Кровавый спорт','Автотроника'],legend:['Драконий лор','Золотой век','Морозный узор','Амфибия','Полночь','Зимний дракон'],mythic:['Градиент','Мраморный градиент','Сапфир','Рубиновый','Зимний иней ★','Кровавая паутина ★']};
 const RAR={common:{label:'Обычный',cls:'r-common',min:500,max:3000},uncommon:{label:'Необычный',cls:'r-uncommon',min:3000,max:12000},rare:{label:'Редкий',cls:'r-rare',min:12000,max:45000},epic:{label:'Эпический',cls:'r-epic',min:45000,max:180000},legend:{label:'Легендарный',cls:'r-legend',min:180000,max:600000},mythic:{label:'Мифический',cls:'r-mythic',min:600000,max:2200000}};
@@ -286,91 +189,86 @@ const DROPZONE_SKINS=[{w:'АКР-47',n:'АКР-47 | DropZone',rar:'common',price
 const BASE_CASES=[{id:'start',name:'Стартовый кейс',price:1000,w:{common:55,uncommon:28,rare:12,epic:4,legend:1,mythic:0}},{id:'meme',name:'Мусорный кейс',price:500,w:{common:80,uncommon:18,rare:2,epic:0,legend:0,mythic:0}},{id:'winter',name:'Зимний кейс 2027',price:5000,w:{common:35,uncommon:30,rare:20,epic:10,legend:4.5,mythic:0.5}},{id:'dropzone',name:'Кейс DropZone',price:40000,w:{custom:'dropzone'}},{id:'gold',name:'Золотой кейс',price:150000,w:{common:0,uncommon:10,rare:25,epic:35,legend:23,mythic:7}},{id:'knife',name:'Кейс Ножей',price:250000,w:{common:0,uncommon:0,rare:35,epic:35,legend:20,mythic:10}},{id:'free',name:'Бесплатный кейс',price:0,w:{common:75,uncommon:22,rare:2.5,epic:.5,legend:0,mythic:0}}];
 const RANKS=['Новичок','Любитель','Про','Мастер','Легенда'];
 const DEFAULT_PROMOS={DROPZONE:{money:100000,gems:50,maxUses:100,used:0},WINTER2027:{money:250000,gems:100,maxUses:50,used:0}};
-const DEF_QUESTS=[{id:'q1',t:'Открой 3 кейса',need:3,cur:0,rew:15000,claim:false},{id:'q2',t:'Попади 20 раз в Аим-Тире',need:20,cur:0,rew:20000,claim:false},{id:'q3',t:'Продай 2 скина',need:2,cur:0,rew:10000,claim:false},{id:'q4',t:'Переработай 1 скин',need:1,cur:0,rew:12000,claim:false},{id:'q5',t:'Зайди в игру сегодня',need:1,cur:0,rew:5000,claim:false}];
-const ACHS=[{id:'a1',t:'Первый кейс',cond:s=>s.opened>=1,rew:5000,done:false},{id:'a2',t:'10 кейсов',cond:s=>s.opened>=10,rew:30000,done:false},{id:'a3',t:'Первый Мифический скин',cond:s=>(s.inv||[]).some(x=>x.rar==='mythic'),rew:100000,done:false},{id:'a4',t:'Собрал 5 скинов',cond:s=>(s.inv||[]).length>=5,rew:20000,done:false},{id:'a5',t:'Рекорд Аима 500+',cond:s=>(s.aimBest||0)>=500,rew:25000,done:false},{id:'a6',t:'100 попаданий',cond:s=>(s.aimKills||0)>=100,rew:40000,done:false},{id:'a7',t:'Баланс 1 000 000 ₽',cond:s=>s.money>=1000000,rew:200000,done:false},{id:'a8',t:'Создал клан',cond:s=>!!s.clan,rew:15000,done:false}];
+const DEF_QUESTS=[{id:'q1',t:'Открой 3 кейса',need:3,cur:0,rew:15000,claim:false},{id:'q2',t:'Попади 20 раз в Аим',need:20,cur:0,rew:20000,claim:false},{id:'q3',t:'Продай 2 скина',need:2,cur:0,rew:10000,claim:false},{id:'q4',t:'Переработай 1 скин',need:1,cur:0,rew:12000,claim:false},{id:'q5',t:'Зайди в игру',need:1,cur:0,rew:5000,claim:false}];
+const ACHS=[{id:'a1',t:'Первый кейс',rew:5000,done:false},{id:'a2',t:'10 кейсов',rew:30000,done:false},{id:'a3',t:'Первый Мифический',rew:100000,done:false},{id:'a4',t:'5 скинов',rew:20000,done:false},{id:'a5',t:'Рекорд Аима 500+',rew:25000,done:false},{id:'a6',t:'100 попаданий',rew:40000,done:false},{id:'a7',t:'Баланс 1 000 000',rew:200000,done:false},{id:'a8',t:'Создал клан',rew:15000,done:false}];
 const $=id=>document.getElementById(id);
-let st=null,curDrop=null,activeId='',cases=JSON.parse(localStorage.getItem('dz_cases_v2')||'null')||BASE_CASES;
+let st,curDrop,activeId='',cases=JSON.parse(localStorage.getItem('dz_cases_v3')||'null')||BASE_CASES;
 let promos=JSON.parse(localStorage.getItem(K_PROMO)||'null')||{...DEFAULT_PROMOS};
 let accounts={};try{accounts=JSON.parse(localStorage.getItem(K_ACC)||'{}')}catch(e){}
 function fmt(n){return Math.round(n).toLocaleString('ru-RU')+' ₽'}
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',2200)}
-function defState(name,id){return{id:id||('p_'+Math.random().toString(36).slice(2,8)),name:name||'Игрок',money:10000,gems:20,opened:0,recycled:0,inv:[],usedPromos:[],isAdmin:false,online:true,lastFree:0,selected:null,lastSave:'—',aimBest:0,aimKills:0,aimEarned:0,aimWeapon:'Пистолет',lvl:1,rank:'Новичок',avatar:'👤',streak:0,lastBonus:'',lastBoss:'',quests:JSON.parse(JSON.stringify(DEF_QUESTS)),achs:JSON.parse(JSON.stringify(ACHS)),clan:null,theme:'dark',lastPriceDate:''}}
-function save(){if(!st)return;st.lastSave=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});accounts[st.id]=st;activeId=st.id;localStorage.setItem(K_ACC,JSON.stringify(accounts));localStorage.setItem(K_ACT,activeId);localStorage.setItem(K_PROMO,JSON.stringify(promos));localStorage.setItem('dz_cases_v2',JSON.stringify(cases))}
+function defState(name,id){return{id:id||('p_'+Math.random().toString(36).slice(2,8)),name:name||'Игрок',money:10000,gems:20,opened:0,recycled:0,inv:[],usedPromos:[],isAdmin:false,online:true,lastFree:0,selected:null,lastSave:'—',aimBest:0,aimKills:0,aimEarned:0,aimWeapon:'Пистолет',lvl:1,rank:'Новичок',avatar:'👤',streak:0,lastBonus:'',lastBoss:'',quests:JSON.parse(JSON.stringify(DEF_QUESTS)),achs:JSON.parse(JSON.stringify(ACHS)),clan:null}}
+function save(){if(!st)return;st.lastSave=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});accounts[st.id]=st;activeId=st.id;localStorage.setItem(K_ACC,JSON.stringify(accounts));localStorage.setItem(K_ACT,activeId);localStorage.setItem(K_PROMO,JSON.stringify(promos));localStorage.setItem('dz_cases_v3',JSON.stringify(cases))}
 function activate(id){if(!accounts[id])return;st=Object.assign(defState(accounts[id].name,id),accounts[id]);if(!Array.isArray(st.inv))st.inv=[];if(!st.quests)st.quests=JSON.parse(JSON.stringify(DEF_QUESTS));if(!st.achs)st.achs=JSON.parse(JSON.stringify(ACHS));activeId=id;save();upd()}
 function upd(){if(!st)return;$('mDisp').textContent=fmt(st.money);$('gDisp').textContent=st.gems+' 💎';$('modeBtn').textContent=st.online?'🌐 Онлайн':'✈️ Офлайн';$('pName').textContent=st.name;$('pId').textContent=st.id;$('pRank').textContent=st.rank;$('pLvl').textContent=st.lvl;$('pAvatar').textContent=st.avatar;$('pMoney').textContent=fmt(st.money);$('pGems').textContent=st.gems+' 💎';$('pOpened').textContent=st.opened;$('myIdShow').textContent=st.id;$('streakCnt').textContent=st.streak;
- $('casesGrid').innerHTML=cases.map(c=>`<div class="case-card" onclick="openCase('${c.id}')"><h3>${c.name}</h3><div class="price">${c.price===0?'БЕСПЛАТНО':fmt(c.price)}</div></div>`).join('');
- const inv=st.inv||[];$('invCnt').textContent=inv.length;$('invVal').textContent=fmt(inv.reduce((s,x)=>s+x.price,0));$('invList').innerHTML=inv.map((x,i)=>`<div class="inv-item ${RAR[x.rar].cls}"><b>${x.ico} ${x.n}</b><span>${fmt(x.price)} <button class="btn" style="width:auto;padding:4px 7px;font-size:11px" onclick="sellOne(${i})">Продать</button></span></div>`).join('')||'<div style="font-size:12px;color:#8fb0dc">Пусто</div>';
- $('questsList').innerHTML=st.quests.map((q,i)=>`<div class="row"><span>${q.t} (${q.cur}/${q.need})</span>${q.claim?'✅':`<button class="btn" style="width:auto;padding:5px 8px" onclick="claimQuest(${i})">Забрать ${fmt(q.rew)}</button>`}</div>`).join('');
- $('achList').innerHTML=st.achs.map((a,i)=>`<div class="row"><span>${a.done?'🏆':'🔒'} ${a.t}</span><b>${a.done?'Получено':fmt(a.rew)}</b></div>`).join('');
- $('shopList').innerHTML=['common','uncommon','rare','epic','legend','mythic'].map(r=>`<div class="row"><span>${RAR[r].label} скин</span><button class="btn" style="width:auto;padding:5px 8px" onclick="buyShopSkin('${r}')">Купить ${fmt(RAR[r].min*2)}</button></div>`).join('');
- $('promoList').innerHTML=Object.entries(promos).map(([k,v])=>`<div class="row"><span><b>${k}</b> — ${fmt(v.money)}</span><span>${v.maxUses-v.used}/${v.maxUses}</span></div>`).join('');
- $('adCaseList').innerHTML=cases.map(c=>`<div class="row"><span>${c.name}</span><span>${fmt(c.price)}</span></div>`).join('');
- $('clanInfo').textContent=st.clan?('Клан: '+st.clan.name):'Клана пока нет';
- renderAnnouncements();renderFriends();renderRating();renderSupport();
- if(st.isAdmin)$('adminPanel').style.display='block'}
+$('casesGrid').innerHTML=cases.map(c=>`<div class="case-card" onclick="openCase('${c.id}')"><h3>${c.name}</h3><div class="price">${c.price===0?'БЕСПЛАТНО':fmt(c.price)}</div></div>`).join('');
+const inv=st.inv||[];$('invCnt').textContent=inv.length;$('invVal').textContent=fmt(inv.reduce((s,x)=>s+x.price,0));$('invList').innerHTML=inv.map((x,i)=>`<div class="inv-item ${RAR[x.rar].cls}"><b>${x.ico} ${x.n}</b><span>${fmt(x.price)} <button class="btn" style="width:auto;padding:4px 7px;font-size:11px" onclick="sellOne(${i})">Продать</button></span></div>`).join('')||'<div style="font-size:12px;color:#8fb0dc">Пусто</div>';
+$('questsList').innerHTML=st.quests.map((q,i)=>`<div class="row"><span>${q.t} (${q.cur}/${q.need})</span>${q.claim?'✅':`<button class="btn" style="width:auto;padding:5px 8px" onclick="claimQuest(${i})">Забрать ${fmt(q.rew)}</button>`}</div>`).join('');
+$('achList').innerHTML=st.achs.map(a=>`<div class="row"><span>${a.done?'🏆':'🔒'} ${a.t}</span><b>${a.done?'Получено':fmt(a.rew)}</b></div>`).join('');
+$('shopList').innerHTML=['common','uncommon','rare','epic','legend','mythic'].map(r=>`<div class="row"><span>${RAR[r].label} скин</span><button class="btn" style="width:auto;padding:5px 8px" onclick="buyShopSkin('${r}')">Купить ${fmt(RAR[r].min*2)}</button></div>`).join('');
+$('promoList').innerHTML=Object.entries(promos).map(([k,v])=>`<div class="row"><span><b>${k}</b> — ${fmt(v.money)}</span><span>${v.maxUses-v.used}/${v.maxUses}</span></div>`).join('');
+$('adCaseList').innerHTML=cases.map(c=>`<div class="row"><span>${c.name}</span><span>${fmt(c.price)}</span></div>`).join('');
+$('clanInfo').textContent=st.clan?('Клан: '+st.clan.name):'Клана пока нет';
+renderAnnouncements();renderFriends();renderRating();renderSupport();
+if(st.isAdmin)$('adminPanel').style.display='block'}
 function go(id,btn){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');document.querySelectorAll('.nbtn').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');else document.querySelectorAll('.nbtn').forEach(b=>{if(b.dataset.tab===id)b.classList.add('on')});upd();if(id==='s-aim')initAimScreen();if(id==='s-support')renderSupport()}
-function toggleMode(){st.online=!st.online;save();upd();toast(st.online?'Онлайн-режим':'Офлайн-режим')}
-function toggleTheme(){document.body.classList.toggle('light');localStorage.setItem(K_THEME,document.body.classList.contains('light')?'light':'dark')}
+function toggleMode(){st.online=!st.online;save();upd();toast(st.online?'Онлайн':'Офлайн')}
 function makeSkin(rar){const [w,ico]=rnd(WEAPONS),name=rnd(SKIN_NAMES[rar]),inf=RAR[rar],price=Math.floor((inf.min+Math.random()*(inf.max-inf.min))/50)*50;return{w,n:`${w} | ${name}`,rar,price,ico}}
 function pickRarity(w){if(w.custom==='dropzone')return 'common';const e=Object.entries(w).filter(([,v])=>v>0),tot=e.reduce((s,[,v])=>s+v,0);let r=Math.random()*tot;for(const [k,v] of e){r-=v;if(r<=0)return k}return 'common'}
 function dropFor(c){if(c.w.custom==='dropzone')return {...rnd(DROPZONE_SKINS)};return makeSkin(pickRarity(c.w))}
 function addProgress(type,amount=1){if(!st.quests)return;st.quests.forEach(q=>{if(q.claim)return;if(type==='case'&&q.id==='q1')q.cur+=amount;if(type==='aim'&&q.id==='q2')q.cur+=amount;if(type==='sell'&&q.id==='q3')q.cur+=amount;if(type==='recycle'&&q.id==='q4')q.cur+=amount;if(type==='login'&&q.id==='q5')q.cur=1});st.quests.forEach(q=>{if(!q.claim&&q.cur>=q.need)q.claim=true})}
 function claimQuest(i){const q=st.quests[i];if(!q||!q.claim)return;st.money+=q.rew;q.claim=true;q.cur=0;q.done=true;save();upd();toast('Награда: '+fmt(q.rew))}
-function claimDaily(){const today=new Date().toDateString();if(st.lastBonus===today){toast('Уже получал бонус сегодня');return}st.lastBonus=today;st.streak=(st.streak||0)+1;const rew=5000+st.streak*2500;st.money+=rew;save();upd();toast('Ежедневный бонус: '+fmt(rew)+' (серия '+st.streak+')')}
-function checkAchievements(){if(!st.achs)return;st.achs.forEach(a=>{if(a.done)return;if(a.id==='a1'&&st.opened>=1){a.done=true;st.money+=a.rew}if(a.id==='a2'&&st.opened>=10){a.done=true;st.money+=a.rew}if(a.id==='a3'&&st.inv.some(x=>x.rar==='mythic')){a.done=true;st.money+=a.rew}if(a.id==='a4'&&st.inv.length>=5){a.done=true;st.money+=a.rew}if(a.id==='a5'&&st.aimBest>=500){a.done=true;st.money+=a.rew}if(a.id==='a6'&&st.aimKills>=100){a.done=true;st.money+=a.rew}if(a.id==='a7'&&st.money>=1000000){a.done=true;st.money+=a.rew}if(a.id==='a8'&&st.clan){a.done=true;st.money+=a.rew}})}
+function claimDaily(){const today=new Date().toDateString();if(st.lastBonus===today){toast('Уже получал');return}st.lastBonus=today;st.streak=(st.streak||0)+1;const rew=5000+st.streak*2500;st.money+=rew;save();upd();toast('Бонус: '+fmt(rew))}
+function checkAchievements(){if(!st.achs)return;const m={a1:st.opened>=1,a2:st.opened>=10,a3:st.inv.some(x=>x.rar==='mythic'),a4:st.inv.length>=5,a5:st.aimBest>=500,a6:st.aimKills>=100,a7:st.money>=1000000,a8:!!st.clan};st.achs.forEach(a=>{if(!a.done&&m[a.id]){a.done=true;st.money+=a.rew}})}
 function updRank(){const lvl=1+Math.floor(st.opened/5)+Math.floor(st.money/500000);st.lvl=lvl;st.rank=RANKS[Math.min(RANKS.length-1,Math.floor(lvl/3))]}
-function openCase(id){const c=cases.find(x=>x.id===id);if(!c)return;if(id==='free'&&Date.now()-st.lastFree<60000){toast('Бесплатный кейс пока недоступен');return}if(st.money<c.price){toast('Не хватает денег');return}st.money-=c.price;if(id==='free')st.lastFree=Date.now();addProgress('case');save();upd();const win=dropFor(c);curDrop=win;const strip=$('rstrip'),items=[];for(let i=0;i<50;i++)items.push(i===43?win:dropFor(c));strip.innerHTML=items.map(x=>`<div class="ritem ${RAR[x.rar].cls}">${x.ico}<div>${x.n.split('|')[1]||x.n}</div></div>`).join('');$('rTitle').textContent='Открытие: '+c.name;$('rResult').style.display='none';$('rModal').classList.add('on');strip.style.transition='none';strip.style.transform='translateX(0)';const wrap=$('rModal').querySelector('.rstrip-wrap').clientWidth||360;const tx=-(43*100)+(wrap/2-46);setTimeout(()=>{strip.style.transition='transform 3.5s cubic-bezier(0.12,0.85,0.15,1)';strip.style.transform=`translateX(${tx}px)`},50);setTimeout(()=>{st.opened++;updRank();checkAchievements();save();upd();$('rResName').textContent=win.ico+' '+win.n;$('rResPrice').textContent=RAR[win.rar].label+' · '+fmt(win.price);$('rResult').style.display='block'},3600)}
-function keepDropped(){if(curDrop){st.inv.push(curDrop);curDrop=null;save();upd()} $('rModal').classList.remove('on')}
-function sellDropped(){if(curDrop){st.money+=curDrop.price;addProgress('sell');save();upd();toast('Продано: '+fmt(curDrop.price));curDrop=null} $('rModal').classList.remove('on')}
-function sellOne(i){const it=st.inv[i];if(!it)return;st.money+=it.price;st.inv.splice(i,1);addProgress('sell');save();upd();toast('Продано: '+fmt(it.price))}
-function sellAllInv(){const sum=st.inv.reduce((s,x)=>s+x.price,0);st.money+=sum;st.inv=[];save();upd();toast('Продано всё: '+fmt(sum))}
-function recycleSelected(){if(!st.inv.length){toast('Склад пуст');return}const it=st.inv.shift();const gain=Math.floor(it.price*(1.3+Math.random()*1.7));st.money+=gain;st.recycled++;addProgress('recycle');save();upd();toast('Переработка: +'+fmt(gain))}
-function upgradeThree(){const cnt={};st.inv.forEach((x,i)=>{cnt[x.rar]=cnt[x.rar]||[];cnt[x.rar].push(i)});let done=false;for(const r of ['common','uncommon','rare','epic','legend']){if(cnt[r]&&cnt[r].length>=3){const idxs=cnt[r].slice(0,3);const next={common:'uncommon',uncommon:'rare',rare:'epic',epic:'legend',legend:'mythic'}[r];st.inv=st.inv.filter((_,i)=>!idxs.includes(i));st.inv.push(makeSkin(next));done=true;break}}if(!done){toast('Нужно 3 скина одной редкости');return}save();upd();toast('Апгрейд успешен!')}
-function paidUpgradeSelected(){if(st.selected==null||!st.inv[st.selected]){toast('Выбери скин');return}if(st.money<25000){toast('Нужно 25 000 ₽');return}st.money-=25000;const it=st.inv[st.selected];const next={common:'uncommon',uncommon:'rare',rare:'epic',epic:'legend',legend:'mythic'}[it.rar]||'mythic';st.inv[st.selected]=makeSkin(next);save();upd();toast('Скин улучшен!')}
-function buyShopSkin(rar){const price=RAR[rar].min*2;if(st.money<price){toast('Не хватает денег');return}st.money-=price;st.inv.push(makeSkin(rar));save();upd();toast('Куплен скин!')}
-function applyPromo(){const code=$('promoInp').value.trim().toUpperCase();const p=promos[code];if(!p){$('promoRes').textContent='Не найден';return}if(st.usedPromos.includes(code)){$('promoRes').textContent='Уже использован';return}if(p.used>=p.maxUses){$('promoRes').textContent='Лимит исчерпан';return}p.used++;st.money+=p.money||0;st.gems+=p.gems||0;st.usedPromos.push(code);save();upd();$('promoRes').textContent='Активировано +'+fmt(p.money)}}
+function openCase(id){const c=cases.find(x=>x.id===id);if(!c)return;if(id==='free'&&Date.now()-st.lastFree<60000){toast('Подожди');return}if(st.money<c.price){toast('Мало денег');return}st.money-=c.price;if(id==='free')st.lastFree=Date.now();addProgress('case');save();upd();const win=dropFor(c);curDrop=win;const strip=$('rstrip'),items=[];for(let i=0;i<50;i++)items.push(i===43?win:dropFor(c));strip.innerHTML=items.map(x=>`<div class="ritem ${RAR[x.rar].cls}">${x.ico}<div>${x.n.split('|')[1]||x.n}</div></div>`).join('');$('rTitle').textContent='Открытие: '+c.name;$('rResult').style.display='none';$('rModal').classList.add('on');strip.style.transition='none';strip.style.transform='translateX(0)';const wrap=$('rModal').querySelector('.rstrip-wrap').clientWidth||360;const tx=-(43*100)+(wrap/2-46);setTimeout(()=>{strip.style.transition='transform 3.5s cubic-bezier(0.12,0.85,0.15,1)';strip.style.transform=`translateX(${tx}px)`},50);setTimeout(()=>{st.opened++;updRank();checkAchievements();save();upd();$('rResName').textContent=win.ico+' '+win.n;$('rResPrice').textContent=RAR[win.rar].label+' · '+fmt(win.price);$('rResult').style.display='block'},3600)}
+function keepDropped(){if(curDrop){st.inv.push(curDrop);curDrop=null;save();upd()}$('rModal').classList.remove('on')}
+function sellDropped(){if(curDrop){st.money+=curDrop.price;addProgress('sell');save();upd();toast('+'+fmt(curDrop.price));curDrop=null}$('rModal').classList.remove('on')}
+function sellOne(i){const it=st.inv[i];if(!it)return;st.money+=it.price;st.inv.splice(i,1);addProgress('sell');save();upd();toast('+'+fmt(it.price))}
+function sellAllInv(){const sum=st.inv.reduce((s,x)=>s+x.price,0);st.money+=sum;st.inv=[];save();upd();toast('+'+fmt(sum))}
+function recycleSelected(){if(!st.inv.length){toast('Пусто');return}const it=st.inv.shift();const gain=Math.floor(it.price*(1.3+Math.random()*1.7));st.money+=gain;st.recycled++;addProgress('recycle');save();upd();toast('+'+fmt(gain))}
+function upgradeThree(){const cnt={};st.inv.forEach((x,i)=>{cnt[x.rar]=cnt[x.rar]||[];cnt[x.rar].push(i)});let done=false;for(const r of ['common','uncommon','rare','epic','legend']){if(cnt[r]&&cnt[r].length>=3){const idxs=cnt[r].slice(0,3),next={common:'uncommon',uncommon:'rare',rare:'epic',epic:'legend',legend:'mythic'}[r];st.inv=st.inv.filter((_,i)=>!idxs.includes(i));st.inv.push(makeSkin(next));done=true;break}}if(!done){toast('Нужно 3 скина');return}save();upd();toast('Апгрейд!')}
+function paidUpgradeSelected(){if(st.selected==null||!st.inv[st.selected]){toast('Выбери скин');return}if(st.money<25000){toast('Мало денег');return}st.money-=25000;const it=st.inv[st.selected],next={common:'uncommon',uncommon:'rare',rare:'epic',epic:'legend',legend:'mythic'}[it.rar]||'mythic';st.inv[st.selected]=makeSkin(next);save();upd();toast('Улучшено!')}
+function buyShopSkin(rar){const price=RAR[rar].min*2;if(st.money<price){toast('Мало денег');return}st.money-=price;st.inv.push(makeSkin(rar));save();upd();toast('Куплено!')}
+function applyPromo(){const code=$('promoInp').value.trim().toUpperCase(),p=promos[code];if(!p){$('promoRes').textContent='Не найден';return}if(st.usedPromos.includes(code)){$('promoRes').textContent='Уже использован';return}if(p.used>=p.maxUses){$('promoRes').textContent='Лимит исчерпан';return}p.used++;st.money+=p.money||0;st.gems+=p.gems||0;st.usedPromos.push(code);save();upd();$('promoRes').textContent='+'+fmt(p.money)}
 function renderAnnouncements(){const arr=JSON.parse(localStorage.getItem(K_ANN)||'[]');$('announceBox').innerHTML=arr.map(a=>`<div class="announce"><b>📢 ${a.title}</b><div>${a.text}</div></div>`).join('');$('adminAnnounceList').innerHTML=arr.map((a,i)=>`<div class="ad-item">${a.title}<button class="btn red" style="width:auto;padding:3px 6px;font-size:10px" onclick="adminRemoveAnnounce(${i})">✕</button></div>`).join('')}
 function adminAddAnnounce(){const t=$('adAnnounceTitle').value.trim(),x=$('adAnnounceText').value.trim();if(!t&&!x)return;const arr=JSON.parse(localStorage.getItem(K_ANN)||'[]');arr.unshift({title:t,text:x});localStorage.setItem(K_ANN,JSON.stringify(arr));$('adAnnounceTitle').value='';$('adAnnounceText').value='';renderAnnouncements()}
 function adminRemoveAnnounce(i){const arr=JSON.parse(localStorage.getItem(K_ANN)||'[]');arr.splice(i,1);localStorage.setItem(K_ANN,JSON.stringify(arr));renderAnnouncements()}
 function adminLogin(){const code=prompt('Код админ-панели:');if(code==='GHOST'||code==='-GHOST-'){st.isAdmin=true;save();upd();toast('Админ!')}else alert('Неверный код')}
-function adminCreatePromo(){const c=$('adCode').value.trim().toUpperCase(),m=+$('adMoney').value||0,lim=+$('adLimit').value||10;if(!c)return;promos[c]={money:m,gems:0,maxUses:lim,used:0};save();upd();toast('Промокод создан')}
+function adminCreatePromo(){const c=$('adCode').value.trim().toUpperCase(),m=+$('adMoney').value||0,lim=+$('adLimit').value||10;if(!c)return;promos[c]={money:m,gems:0,maxUses:lim,used:0};save();upd();toast('Создан')}
 function adminAddCase(){const n=$('adCaseName').value.trim(),p=+$('adCasePrice').value||0;if(!n)return;cases.push({id:'custom_'+Date.now(),name:n,price:p,w:{common:40,uncommon:30,rare:20,epic:8,legend:2,mythic:0}});save();upd();$('adCaseName').value='';$('adCasePrice').value='';toast('Кейс добавлен')}
 function addFriend(){const id=$('friendIdInp').value.trim();if(!id)return;const arr=JSON.parse(localStorage.getItem(K_FR)||'[]');if(arr.includes(id))return;arr.push(id);localStorage.setItem(K_FR,JSON.stringify(arr));renderFriends()}
 function renderFriends(){const arr=JSON.parse(localStorage.getItem(K_FR)||'[]');$('friendsList').innerHTML=arr.map(id=>`<div class="fr-item" onclick="selectFriend('${id}')">${id}</div>`).join('')||'<div style="font-size:12px">Нет друзей</div>'}
 function selectFriend(id){$('chatPanel').style.display='block';$('chatWith').textContent='Чат с '+id;renderFriendChat(id)}
 let curFriend=null;
-function renderFriendChat(id){curFriend=id;const all=JSON.parse(localStorage.getItem(K_FC)||'{}');const list=all[id]||[];$('friendChat').innerHTML=list.map(m=>`<div class="chat-msg ${m.me?'me':'fr'}">${m.text}</div>`).join('')}
-function sendFriendMsg(){if(!curFriend)return;const all=JSON.parse(localStorage.getItem(K_FC)||'{}');const t=$('friendMsgInp').value.trim();if(!t)return;$('friendMsgInp').value='';(all[curFriend]=all[curFriend]||[]).push({me:true,text:t});localStorage.setItem(K_FC,JSON.stringify(all));renderFriendChat(curFriend)}
-function sendGift(){if(!curFriend)return;if(st.money<10000){toast('Мало денег');return}st.money-=10000;save();upd();toast('Подарок отправлен другу '+curFriend)}
-function tradeWithFriend(){toast('Обмен отправлен другу '+curFriend)}
+function renderFriendChat(id){curFriend=id;const all=JSON.parse(localStorage.getItem(K_FC)||'{}'),list=all[id]||[];$('friendChat').innerHTML=list.map(m=>`<div class="chat-msg ${m.me?'me':'fr'}">${m.text}</div>`).join('')}
+function sendFriendMsg(){if(!curFriend)return;const all=JSON.parse(localStorage.getItem(K_FC)||'{}'),t=$('friendMsgInp').value.trim();if(!t)return;$('friendMsgInp').value='';(all[curFriend]=all[curFriend]||[]).push({me:true,text:t});localStorage.setItem(K_FC,JSON.stringify(all));renderFriendChat(curFriend)}
+function sendGift(){if(!curFriend)return;if(st.money<10000){toast('Мало денег');return}st.money-=10000;save();upd();toast('Подарок отправлен')}
 function sendGlobalMsg(){const t=$('globalMsgInp').value.trim();if(!t)return;$('globalMsgInp').value='';const el=document.createElement('div');el.className='chat-msg me';el.textContent=t;$('globalChat').appendChild(el);$('globalChat').scrollTop=1e9}
 function createClan(){const n=$('clanNameInp').value.trim();if(!n)return;st.clan={name:n,score:st.money};checkAchievements();save();upd();toast('Клан создан')}
 function renderRating(){const list=[{name:st.name,score:st.money},{name:'NeoPlate',score:9500000},{name:'KnifeKing',score:6400000}].sort((a,b)=>b.score-a.score);$('rateList').innerHTML=list.map((r,i)=>`<div class="row"><span>${i+1}. ${r.name}</span><b>${fmt(r.score)}</b></div>`).join('')}
 function submitScore(){localStorage.setItem(K_RATE,JSON.stringify([{name:st.name,score:st.money}]));toast('Рейтинг обновлён')}
 function renderSupport(){$('supportChat').innerHTML='<div class="chat-msg fr">Привет! Я AI-поддержка DropZone. Спроси про кейсы, апгрейд, задания, клан, друзей, промокоды.</div>'}
-function sendSupport(){const q=$('supportInp').value.trim().toLowerCase();if(!q)return;$('supportInp').value='';$('supportChat').innerHTML+=`<div class="chat-msg me">${q}</div>`;let a='Напиши ключевое слово: кейс, задания, апгрейд, клан, промокод, друг.';if(q.includes('кейс'))a='Кейсы во вкладке Кейсы. Есть DropZone кейс с 7 скинами.';if(q.includes('задани'))a='Ежедневные задания во вкладке Задания, там же бонус и достижения.';if(q.includes('апгрейд'))a='Апгрейд скинов во вкладке Апгрейд: 3 одинаковых → 1 выше или платный.';if(q.includes('клан'))a='Клан создаётся во вкладке Друзья.';$('supportChat').innerHTML+=`<div class="chat-msg fr">${a}</div>`}
+function sendSupport(){const q=$('supportInp').value.trim().toLowerCase();if(!q)return;$('supportInp').value='';$('supportChat').innerHTML+=`<div class="chat-msg me">${q}</div>`;let a='Напиши: кейс, задания, апгрейд, клан, промокод, друг.';if(q.includes('кейс'))a='Кейсы в разделе Кейсы.';if(q.includes('задани'))a='Задания и бонус в разделе Задания.';if(q.includes('апгрейд'))a='Апгрейд в разделе Апгрейд.';if(q.includes('клан'))a='Клан в разделе Друзья.';$('supportChat').innerHTML+=`<div class="chat-msg fr">${a}</div>`}
 function setAvatar(){const a=$('avatarInp').value.trim();if(!a)return;st.avatar=a;save();upd();toast('Аватар обновлён')}
-function backupProfile(){const data=btoa(unescape(encodeURIComponent(JSON.stringify(st))));prompt('Скопируй резервную копию:',data)}
-function restoreProfilePrompt(){const code=prompt('Вставь код копии:');if(!code)return;try{const obj=JSON.parse(decodeURIComponent(escape(atob(code))));st=Object.assign(st,obj);save();upd();toast('Профиль восстановлен')}catch(e){alert('Ошибка')}}
-/* Аим-тир + босс */
-const ac=$('aimCanvas'),ctx=ac.getContext('2d');let aimRunning=false,aimScore=0,aimTicks=30,aimTargets=[],aimBoss=null,aimLast=0,aimEnd=null,aimShot=0,aimKills=0,aimHitsTotal=0;
+function backupProfile(){const data=btoa(unescape(encodeURIComponent(JSON.stringify(st))));prompt('Копия:',data)}
+function restoreProfilePrompt(){const code=prompt('Вставь код копии:');if(!code)return;try{st=Object.assign(st,JSON.parse(decodeURIComponent(escape(atob(code)))));save();upd();toast('Восстановлено')}catch(e){alert('Ошибка')}}
+const ac=$('aimCanvas'),ctx=ac.getContext('2d');let aimRunning=false,aimScore=0,aimTicks=30,aimTargets=[],aimBoss=null,aimLast=0,aimEnd=null,aimShot=0,aimKills=0;
 function initAimScreen(){$('aimBest').textContent=st.aimBest||0;drawAim()}
 function spawnT(){aimTargets.push({x:40+Math.random()*380,y:40+Math.random()*240,r:20,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1,ttl:4})}
 function startAimGame(){if(aimRunning)return;aimRunning=true;aimScore=0;aimTicks=30;aimTargets=[];aimBoss=null;for(let i=0;i<3;i++)spawnT();$('aimOverlay').style.display='none';clearInterval(aimEnd);aimEnd=setInterval(()=>{aimTicks--;$('aimTime').textContent=Math.max(0,aimTicks);if(aimTicks<=0)stopAim()},1000);aimLast=performance.now();requestAnimationFrame(loop)}
-function startBossGame(){const today=new Date().toDateString();if(st.lastBoss===today){toast('Босс уже побеждён сегодня');return}if(aimRunning)return;aimRunning=true;aimScore=0;aimTicks=20;aimTargets=[];aimBoss={x:230,y:120,r:55,hp:12};$('aimOverlay').style.display='none';clearInterval(aimEnd);aimEnd=setInterval(()=>{aimTicks--;$('aimTime').textContent=Math.max(0,aimTicks);if(aimTicks<=0)stopAim()},1000);aimLast=performance.now();requestAnimationFrame(loop)}
-function stopAim(){aimRunning=false;clearInterval(aimEnd);if(aimScore>(st.aimBest||0))st.aimBest=aimScore;addProgress('aim',aimKills);checkAchievements();save();upd();$('aimOverlay').style.display='flex';toast('Раунд окончен: '+aimScore+' очков')}
-ac.addEventListener('pointerdown',e=>{if(!aimRunning)return;const now=performance.now();if(now-aimShot<200)return;aimShot=now;const r=ac.getBoundingClientRect();const x=(e.clientX-r.left)*(460/r.width),y=(e.clientY-r.top)*(340/r.height);
- if(aimBoss){const d=Math.hypot(x-aimBoss.x,y-aimBoss.y);if(d<=aimBoss.r){aimBoss.hp--;aimScore+=200;st.money+=1000;if(aimBoss.hp<=0){const ns=makeSkin('legend');st.inv.push(ns);st.lastBoss=new Date().toDateString();aimBoss=null;toast('Босс побеждён! Получен '+ns.n)}}return}
- for(let i=aimTargets.length-1;i>=0;i--){const t=aimTargets[i];if(Math.hypot(x-t.x,y-t.y)<=t.r){aimTargets.splice(i,1);aimScore+=100;aimKills++;aimHitsTotal++;st.money+=100;spawnT();return}}});
+function startBossGame(){const today=new Date().toDateString();if(st.lastBoss===today){toast('Босс уже побеждён');return}if(aimRunning)return;aimRunning=true;aimScore=0;aimTicks=20;aimTargets=[];aimBoss={x:230,y:120,r:55,hp:12};$('aimOverlay').style.display='none';clearInterval(aimEnd);aimEnd=setInterval(()=>{aimTicks--;$('aimTime').textContent=Math.max(0,aimTicks);if(aimTicks<=0)stopAim()},1000);aimLast=performance.now();requestAnimationFrame(loop)}
+function stopAim(){aimRunning=false;clearInterval(aimEnd);if(aimScore>(st.aimBest||0))st.aimBest=aimScore;addProgress('aim',aimKills);checkAchievements();save();upd();$('aimOverlay').style.display='flex';toast('Раунд: '+aimScore)}
+ac.addEventListener('pointerdown',e=>{if(!aimRunning)return;const now=performance.now();if(now-aimShot<200)return;aimShot=now;const r=ac.getBoundingClientRect(),x=(e.clientX-r.left)*(460/r.width),y=(e.clientY-r.top)*(340/r.height);
+if(aimBoss){const d=Math.hypot(x-aimBoss.x,y-aimBoss.y);if(d<=aimBoss.r){aimBoss.hp--;aimScore+=200;st.money+=1000;if(aimBoss.hp<=0){const ns=makeSkin('legend');st.inv.push(ns);st.lastBoss=new Date().toDateString();aimBoss=null;toast('Босс побеждён!')}}return}
+for(let i=aimTargets.length-1;i>=0;i--){const t=aimTargets[i];if(Math.hypot(x-t.x,y-t.y)<=t.r){aimTargets.splice(i,1);aimScore+=100;aimKills++;st.money+=100;spawnT();return}}});
 function loop(ts){const dt=Math.min(0.05,(ts-aimLast)/1000);aimLast=ts;if(aimRunning){aimTargets.forEach(t=>{t.x+=t.vx;t.y+=t.vy;if(t.x<t.r||t.x>460-t.r)t.vx*=-1;if(t.y<t.r||t.y>340-t.r)t.vy*=-1;t.ttl-=dt});aimTargets=aimTargets.filter(t=>t.ttl>0);if(aimTargets.length<4)spawnT();$('aimScore').textContent=aimScore}drawAim();requestAnimationFrame(loop)}
 function drawAim(){ctx.clearRect(0,0,460,340);ctx.strokeStyle='rgba(60,120,210,.2)';for(let x=0;x<460;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,340);ctx.stroke()}for(let y=0;y<340;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(460,y);ctx.stroke()}
- aimTargets.forEach(t=>{ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,6.28);ctx.fillStyle='rgba(225,45,65,.3)';ctx.fill();ctx.strokeStyle='#ff5468';ctx.stroke();ctx.beginPath();ctx.arc(t.x,t.y,t.r*.4,0,6.28);ctx.fillStyle='#ffcb3d';ctx.fill()});
- if(aimBoss){ctx.beginPath();ctx.arc(aimBoss.x,aimBoss.y,aimBoss.r,0,6.28);ctx.fillStyle='rgba(168,85,247,.4)';ctx.fill();ctx.strokeStyle='#c084fc';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#fff';ctx.font='20px system-ui';ctx.textAlign='center';ctx.fillText('👹 '+aimBoss.hp,aimBoss.x,aimBoss.y+7)}}
-/* снег */
+aimTargets.forEach(t=>{ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,6.28);ctx.fillStyle='rgba(225,45,65,.3)';ctx.fill();ctx.strokeStyle='#ff5468';ctx.stroke();ctx.beginPath();ctx.arc(t.x,t.y,t.r*.4,0,6.28);ctx.fillStyle='#ffcb3d';ctx.fill()});
+if(aimBoss){ctx.beginPath();ctx.arc(aimBoss.x,aimBoss.y,aimBoss.r,0,6.28);ctx.fillStyle='rgba(168,85,247,.4)';ctx.fill();ctx.strokeStyle='#c084fc';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#fff';ctx.font='20px system-ui';ctx.textAlign='center';ctx.fillText('👹 '+aimBoss.hp,aimBoss.x,aimBoss.y+7)}}
 (function(){const c=$('snow'),x=c.getContext('2d');let w,h,fl=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight;fl=[];for(let i=0;i<70;i++)fl.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.8,s:Math.random()+.5,d:Math.random()*.6-.3,o:Math.random()*.5+.3})}function dr(){x.clearRect(0,0,w,h);fl.forEach(f=>{x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fillStyle=`rgba(220,240,255,${f.o})`;x.fill();f.y+=f.s;f.x+=f.d;if(f.y>h+4){f.y=-4;f.x=Math.random()*w}});requestAnimationFrame(dr)}addEventListener('resize',rs);rs();dr()})();
-/* старт */
-(function init(){if(localStorage.getItem(K_THEME)==='light')document.body.classList.add('light');const saved=localStorage.getItem(K_ACT);if(saved&&accounts[saved])activate(saved);else{const id='p_default';accounts[id]=defState('Игрок',id);activate(id)}if(!Object.keys(promos).length)promos={...DEFAULT_PROMOS};addProgress('login');save();upd();renderSupport();setInterval(()=>{$('trashFall')&&!document.getElementById('s-drop').classList.contains('on')||(()=>{const box=$('trashFall');if(!box)return;const el=document.createElement('div');el.textContent=rnd(['🗑️','📦','🔩']);el.style.cssText='position:absolute;top:-30px;font-size:22px;cursor:pointer;left:'+(10+Math.random()*80)+'%';box.appendChild(el);let y=-30;const iv=setInterval(()=>{y+=3.5;el.style.top=y+'px';if(y>120){clearInterval(iv);el.remove()}},30);el.onclick=()=>{clearInterval(iv);el.remove();st.money+=Math.floor(50+Math.random()*300);save();upd()}})()},1200);requestAnimationFrame(loop)})();
+(function init(){const saved=localStorage.getItem(K_ACT);if(saved&&accounts[saved])activate(saved);else{const id='p_default';accounts[id]=defState('Игрок',id);activate(id)}if(!Object.keys(promos).length)promos={...DEFAULT_PROMOS};addProgress('login');save();upd();renderSupport();requestAnimationFrame(loop)})();
 window.addEventListener('beforeunload',save);
 </script>
 </body>
